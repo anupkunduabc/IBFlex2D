@@ -1,6 +1,7 @@
 # IBFlex2D
 
 [![tests](https://github.com/anupkunduabc/IBFlex2D/actions/workflows/tests.yml/badge.svg)](https://github.com/anupkunduabc/IBFlex2D/actions/workflows/tests.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25143867.svg)](https://doi.org/10.5281/zenodo.25143867)
 
 **An immersed-boundary solver for flow-induced deformation of thin elastic plates (2D, incompressible, laminar): a plate attached to a cylinder in a channel, or a free flag in a uniform stream.**
 
@@ -154,7 +155,9 @@ All inputs are SI quantities divided by the fluid density (ρf = 1). For example
 
 ## Citation
 
-See `CITATION.cff`. Please cite the accompanying paper (submitted to Computer Physics Communications) and the archived release (Zenodo DOI to be added).
+See `CITATION.cff`. Please cite the accompanying paper (submitted to Computer Physics Communications) and the archived software release:
+
+> A. Kundu, IBFlex2D: an immersed-boundary solver for flow-induced deformation of thin elastic plates and flags, version 1.0.1, Zenodo (2026). https://doi.org/10.5281/zenodo.25143867
 
 ## Licence
 
