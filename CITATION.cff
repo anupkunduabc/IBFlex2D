@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use IBFlex2D, please cite the software paper and this software release."
+title: "IBFlex2D: an immersed-boundary solver for flow-induced deformation of thin elastic plates and flags"
+version: 1.0.0
+date-released: 2026-12-06
+license: GPL-3.0-or-later
+repository-code: "https://github.com/anupkunduabc/IBFlex2D"
+authors:
+  - family-names: Kundu
+    given-names: Anup
+    affiliation: "Department of Chemical Engineering, Sri Sivasubramaniya Nadar College of Engineering, Kalavakkam, Tamil Nadu, India"
+    email: anupk@ssn.edu.in
+keywords:
+  - fluid-structure interaction
+  - immersed boundary method
+  - Navier-Stokes
+  - flexible plate
+  - Turek-Hron benchmark
+  - flexible flag

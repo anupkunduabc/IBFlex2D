@@ -1,0 +1,161 @@
+All cases below are predefined in \texttt{ibflex2d/cases.py}. They are rerun by \texttt{validation/run\_all.sh} and \texttt{validation/run\_dt\_study.sh}, and tabulated by \texttt{validation/make\_tables.py}. Statistics follow the Turek--Hron convention: mean $=(\max+\min)/2$ and amplitude $=(\max-\min)/2$ over the last 3~s (6~s for the pulsatile case, 1~s for the steady FSI1 case), with the frequency taken from mean crossings. Forces are given per metre of depth for $\rho_f=1000$~kg\,m$^{-3}$. The grid spacing is $\Delta x=\Delta y=0.41/n_y$, and the default time step $\Delta t_0$ corresponds to a Courant number of 0.3. Wall-clock times are for one core of a cloud virtual machine with two other jobs running.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_setup.pdf}
+\caption{(a) Turek--Hron configuration used in all cases. (b) Lagrangian markers on the outline of the $0.02$~m thick plate and beam nodes on its centre line, shown on the $780\times128$ grid (drawn by the solver's own \texttt{markers()} routine). (c) Detail of the tip, with the tip-face markers.}
+\label{fig:setup}
+\end{figure}
+
+\subsection{Verification of the fluid solver}\label{sec:tg}
+The fluid solver alone is checked against an exact solution, the decaying Taylor--Green vortex
+\begin{equation}
+u=\bar U\sin(\pi x)\cos(\pi y)\,e^{-2\pi^2\nu t},\qquad v=-\bar U\cos(\pi x)\sin(\pi y)\,e^{-2\pi^2\nu t},
+\end{equation}
+in the unit box with free-slip walls (option \texttt{domain="box"}). This field has zero normal velocity and zero shear stress on every wall, so it satisfies the discrete boundary conditions exactly, and its convective term is balanced by the pressure gradient. With $\bar U=1$, $\nu=0.01$ and the default time step, the maximum velocity error at $t=0.2$ decreases at second order (Table~\ref{tab:tg}; \texttt{validation/verify\_taylor\_green.py}). The time step is refined together with the grid, so the test covers the convective and viscous discretisation, the Adams--Bashforth integration and the cosine-transform projection.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Taylor--Green vortex in a free-slip box: maximum velocity error at $t=0.2$ and observed order.}\label{tab:tg}
+\begin{tabular}{lccc}
+\toprule
+Grid & $\Delta t$ & $\max|\mathbf{u}-\mathbf{u}_{exact}|$ & Order \\
+\midrule
+\csname @@input\endcsname tab_tg.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Rigid cylinder}
+The fluid solver and the cylinder forcing were first checked on the Sch\"afer--Turek 2D-2 case (no plate, channel length 2.2~m, $Re=100$). The reference values are those of Sch\"afer and Turek~\cite{SchaferTurek1996}. An independent body-fitted OpenFOAM v12 solution \cite{OpenFOAM12} on three meshes was used as a second reference (Table~\ref{tab:cyl}). The Strouhal number lies inside the reference band on all four IBFlex2D grids. $C_{D,\max}$ is \cylCdAboveMin--\cylCdAboveMax\,\% above the band, and $C_{L,\max}$ lies between \cylClMin{} and \cylClMax. Convergence is not monotone, which is typical of the stair-step representation of the cylinder. OpenFOAM converges into the reference band for $C_D$ and $St$, confirming the case definition.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Sch\"afer--Turek 2D-2: maximum drag and lift coefficients and Strouhal number.}\label{tab:cyl}
+\begin{tabular}{llccc}
+\toprule
+Solver & Grid & $C_{D,\max}$ & $C_{L,\max}$ & $St$ \\
+\midrule
+\csname @@input\endcsname tab_cylinder.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Turek--Hron FSI2}\label{sec:fsi2}
+Table~\ref{tab:fsi2} lists the plate-tip displacement and the forces on cylinder and plate for two grids, two time steps below $\Delta t_0$, halved coupling gains and two marker retractions. Fig.~\ref{fig:fsi2} shows the time histories and the wake. Fig.~\ref{fig:flow} shows the flow over one oscillation cycle. The shear layers that separate from the cylinder run along the plate and roll up at its tip, and one vortex is shed into the wake in each half cycle. The low-pressure cores of these vortices and the pressure difference across the plate, which changes sign with the plate motion, are visible in the right-hand column.
+
+\begin{table}[t]
+\centering
+\caption{Turek--Hron FSI2: tip displacements $u_x$, $u_y$ [mm], frequency of $u_y$ [Hz], drag and lift [N\,m$^{-1}$] (mean $\pm$ amplitude). $r$: inward marker retraction in units of $\Delta x$. $^{a}$Same $\alpha,\beta$ as the $\Delta t_0$ runs. The extrapolated row uses a first-order Richardson extrapolation of the three default-gain time steps.}\label{tab:fsi2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllccccc}
+\toprule
+$n_y$ & $\Delta t$ & $c_a,c_b$ & $r$ & $u_x$ & $u_y$ & $f$ & Drag & Lift \\
+\midrule
+\csname @@input\endcsname tab_fsi2.tex 
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_fsi2.pdf}
+\caption{FSI2. (a) Cross-stream and (b) streamwise tip displacement on two grids at $\Delta t_0$; dashed lines show the Turek--Hron mean $\pm$ amplitude. (c) Vorticity at maximum upward tip deflection, with the plate drawn to scale.}
+\label{fig:fsi2}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig4_flowfield.pdf}
+\caption{FSI2 flow field at four phases of one plate oscillation cycle ($780\times128$ grid, $\Delta t_0$). Left: vorticity. Right: pressure coefficient relative to the mean pressure just behind the inlet, with instantaneous streamlines. The pressure is the projection pressure of the fractional-step method, which is first-order accurate in time \cite{Brown2001}. The plate is drawn to scale. The full cycle is shown in Video S1 (supplementary material).}
+\label{fig:flow}
+\end{figure}
+
+\textit{Frequency.} The plate oscillates in its second bending mode at $f=1.98$~Hz ($St_p=fD/\bar U=\fsiStp$). This is \fsiFreqErrAbs\,\% below the reference on the finest grid and \fsiFreqErrQAbs\,\% below it at the smallest time step. The frequency is insensitive to every numerical parameter tested.
+
+\textit{Grid and time-step dependence.} Refining the grid from $n_y=128$ to $160$ changes the tip amplitude by only \fsiGridChangeUy\,\%. The amplitude does depend on the time step, through two effects. With the coupling stiffness $\alpha,\beta$ held fixed, halving $\Delta t$ changes it by \fsiPureDtChangeUy\,\%, which is the time-integration error. With the default gains, which scale as $\alpha\propto\Delta t^{-2}$ and $\beta\propto\Delta t^{-1}$, halving $\Delta t$ also stiffens the coupling and reduces the slip between plate and fluid. The change is then \fsiDtChangeUy\,\%, followed by \fsiDtqChangeUy\,\% for the next halving. The ratio of successive differences, \fsiRatio, corresponds to an observed order of convergence of about \fsiOrder. The extrapolated row of Table~\ref{tab:fsi2} assumes first order; extrapolating with the observed order instead gives a tip amplitude \fsiUyAmpErrExPAbs\,\% below the reference. Halving the gains at $\Delta t_0$ has the opposite effect (\fsiGainChangeUy\,\%).
+
+\textit{Accuracy.} At the default settings the tip amplitude is \fsiUyAmpErrAAbs\,\% ($n_y=128$) and \fsiUyAmpErrAbs\,\% ($n_y=160$) below the reference. The drag mean and amplitude are within about 3\,\% ($n_y=160$). Extrapolated to $\Delta t\to0$, however, the tip amplitude is \fsiUyAmpErrExAbs\,\%, the mean drag \fsiDragMeanErrExAbs\,\% and the drag amplitude \fsiDragAmpErrExAbs\,\% below the reference. The streamwise tip amplitude is \fsiUxAmpErrAbs\,\% low at the default settings and \fsiUxAmpErrExAbs\,\% low when extrapolated. The good agreement at $\Delta t_0$ is partly due to cancellation between the coupling slip and a model error. That model error most likely comes from the regularised delta function, which spreads the plate boundary over about $1.5\Delta x$ on each side and so thickens the plate seen by the fluid. Retracting the markers by $0.5\Delta x$ \cite{Breugem2012} raises the amplitude by \fsiRetractChangeUyAbs\,\% (Table~\ref{tab:fsi2}). Retraction is provided as an option but is not tuned to the benchmark. In terms of the maximum tip displacement used in \cite{Kundu2017}, the present values are $Y_{tip}/D=\fsiYtip$ at $\Delta t_0$ and $\fsiYtipEx$ extrapolated. Published immersed-boundary results lie between 0.78 and 0.92 \cite{BhardwajMittal2012,LeeYou2013,FurquanMittal2015,Tian2014}, and the benchmark value is \fsiYtipTH{} (0.83 in \cite{Kundu2017}, which Table~\ref{tab:k17} uses; relative to \fsiYtipTH{} the error at $\Delta t_0$ is \fsiYtipErrTH\,\%).
+
+\textit{Lift noise.} About \fsiLiftHF\,\% of the raw lift amplitude comes from high-frequency force oscillations, a known feature of diffuse-interface IB methods with moving markers. After a 10~Hz low-pass filter (option \texttt{--filter}), the lift amplitude is within \fsiLiftAmpFiltErrAbs\,\% of the reference ($n_y=160$). Raw values are reported in Table~\ref{tab:fsi2}. Because of this noise the raw lift amplitude does not vary monotonically with $\Delta t$, and it is not extrapolated; the filtered lift amplitude is \fsiLiftFiltA, \fsiLiftFiltH{} and \fsiLiftFiltQ~N\,m$^{-1}$ at $\Delta t_0$, $\Delta t_0/2$ and $\Delta t_0/4$.
+
+\subsection{Turek--Hron FSI1: steady deflection}\label{sec:fsi1}
+FSI1 ($Re=20$, $\rho_s/\rho_f=1$) has a steady solution with a small deflection of the plate, 0.82~mm or a quarter of a grid cell at $n_y=128$. It is therefore a sensitive test of spurious forces in the coupling. Table~\ref{tab:fsi1} compares the steady tip displacement and forces with the benchmark. The tip deflection is within \fsiOneUyErrAbs\,\%, the lift within \fsiOneLiftErrAbs\,\% and the drag within \fsiOneDragErrAbs\,\%; the much smaller streamwise displacement is \fsiOneUxErrAbs\,\% off. Between $t=10$ and 20~s the tip moves by \fsiOneDrift\,\% of its deflection. In an earlier version of the program the tip-face markers were spaced by $0.8\Delta x$; the tip deflection then crept from \fsiOneOldUyFive~mm at $t=5$~s to \fsiOneOldUyEnd~mm at $t=20$~s while the forces were already steady. The creep was traced to the feedback integrals of the closely spaced tip markers (Section~\ref{sec:ib}) and disappears with the present spacing.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Turek--Hron FSI1: steady tip displacements [mm] and forces [N\,m$^{-1}$] (mean over the last second of a 20~s run).}\label{tab:fsi1}
+\begin{tabular}{lcccc}
+\toprule
+ & $u_x$ & $u_y$ & Drag & Lift \\
+\midrule
+\csname @@input\endcsname tab_fsi1.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Parameter variations of Kundu et al. (2017)}
+Table~\ref{tab:k17} compares the maximum tip displacement and plate Strouhal number with the values reported in \cite{Kundu2017} for a higher Reynolds number ($Re=200$) and for a lighter plate ($\rho_s=5$). The frequency is reproduced within 5\,\% in all cases, including the shift to $St_p\approx0.23$ for the lighter plate. The amplitude is \kReTwoHundredYtipErrAbs\,\% low at $Re=200$ but \kRhoFiveYtipErrAbs\,\% low at $\rho_s=5$. These runs use $\Delta t_0$; from the FSI2 study, the amplitude at $\Delta t\to0$ would be lower again.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Maximum tip displacement $Y_{tip}/D$ and plate Strouhal number $St_p$ compared with \cite{Kundu2017} (grid $n_y=128$, or 160 for FSI2; time step $\Delta t_0$).}\label{tab:k17}
+\begin{tabular}{lccccc}
+\toprule
+Case & $Y_{tip}/D$ & Ref. & Error [\%] & $St_p$ & Ref. \\
+\midrule
+\csname @@input\endcsname tab_k17.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Pulsatile inflow and lock-in}
+With the pulsatile inlet $u=u_{steady}[1+K\sin(2\pi St_f\bar U t/D)]$ and $K=0.4$, $St_f=0.4$, the forcing frequency (\lockForcing~Hz) is twice the natural plate frequency. The plate locks onto half the forcing frequency ($f=\lockPeak$~Hz) with a constant envelope and no beating (Fig.~\ref{fig:lockin}). The rms tip displacement increases by \lockRmsIncAbs\,\% relative to a steady-inflow run of the same length and averaging window, compared with the 16\,\% reported in \cite{Kundu2017}. The maximum displacement increases by \lockMaxIncAbs\,\%, compared with about 15\,\% in \cite{Kundu2017}.
+
+Why the plate responds most strongly when the inflow pulsates at twice its own frequency follows from the symmetry of the problem. A plate swinging up and down sheds one vortex per half cycle, so the transverse force varies at the plate frequency $f$ while the streamwise force varies at $2f$. A pulsation of the inflow acts in the streamwise direction, and it therefore couples most directly to the oscillation when its frequency matches this $2f$ component. The same reasoning explains the classical result that a cylinder oscillated in line with the flow locks in when it is driven at about twice its shedding frequency. Fig.~\ref{fig:shapes} compares the plate shapes and the wakes. With steady inflow the plate oscillates in its second bending mode, and the tip traces a figure-of-eight. Under lock-in the shapes over one forcing cycle (two plate cycles) span a wider envelope, and additional small vortices appear in the near wake of the cylinder. Because $K$ and $St_f$ are ordinary command-line parameters, a full lock-in map is a simple loop over the two.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_lockin.pdf}
+\caption{Steady versus pulsatile inflow ($K=0.4$, $St_f=0.4$): tip displacement over the last 6~s and its normalised spectrum. The plate locks at $St_p=St_f/2$.}
+\label{fig:lockin}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig5_shapes_wake.pdf}
+\caption{(a, b) Plate centre lines, coloured by phase, and tip trajectory (dotted) over one plate cycle for steady inflow and one forcing cycle for pulsatile inflow ($K=0.4$, $St_f=0.4$). (c, d) Vorticity in the whole channel at maximum upward tip deflection.}
+\label{fig:shapes}
+\end{figure}
+
+\subsection{Free flag in a uniform flow}\label{sec:flag}
+To test the program away from the Turek--Hron geometry, the cylinder is removed and a flexible filament of length $L$ is placed in a uniform stream with a pinned leading edge, the case of Huang et al.~\cite{Huang2007}: $Re=UL/\nu=200$, mass ratio $\mu_l/(\rho_f L)=1.5$, bending stiffness $EI/(\rho_f U^2L^3)=0.0015$, streamwise gravity $g_xL/U^2=0.5$, and an initial inclination of $0.1\pi$ (case \texttt{FLAG-H07}; markers on the centre line, $EA/(\rho_fU^2L)=1000$ for near-inextensibility). After a transient the flag flaps periodically and sheds a vortex street (Fig.~\ref{fig:flag}, Video S2). Table~\ref{tab:flag} lists the trailing-edge amplitude $A/L$ (half of the peak-to-peak transverse displacement), the Strouhal number $St=fL/U$ and the mean drag coefficient, together with four published results for the same case.
+
+In the default domain ($12L\times8L$, leading edge $6L$ behind the inlet) the Strouhal number is \flagSt{} on every grid, inside the spread of the published values (0.30--0.32). The amplitude rises with grid refinement, from \flagA{} at the default resolution $L/\Delta x=48$ to \flagAmid{} and \flagAfine{} at $L/\Delta x=64$ and 96; the last refinement changes it by only \flagGridChange\,\%. The grid-converged amplitude is about 0.39, \flagAfineErrHiAbs\,\% above the largest published value (0.38) and \flagAfineErrLoAbs\,\% above the original result of Huang et al.~(0.35); the four published values themselves differ by 9\,\%. Halving the time step changes the amplitude by \flagDtChange\,\%: with markers on the centre line there is no plate thickness to resolve, and the amplitude does not show the time-step dependence of FSI2. The amplitude was more sensitive to the size of the domain than to the grid. In a $7L\times4L$ domain with the leading edge $1.5L$ behind the inlet, it is \flagSmallA, about 8\,\% above the published range (lower part of Table~\ref{tab:flag}). Two effects are likely to act together. The flag slows the oncoming flow well upstream of itself, and a uniform velocity imposed only $1.5L$ ahead does not allow this deceleration. The walls of a narrow channel also force the displaced fluid to accelerate past the flag. Both raise the velocity seen by the flag, and with it the fluid loading relative to the bending stiffness, so the flag flaps more widely. Moving the inlet to $4L$ or $8L$ upstream removes about half of the excess, and only the combination of a distant inlet and a wider channel brings the amplitude into the published range. The published studies used much larger domains (for example $32L\times16L$ in \cite{GozaColonius2017}), so a run in a compact domain should not be compared with them directly.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig6_flag.pdf}
+\caption{Free flag in a uniform flow. (a) Vorticity at maximum upward tip deflection ($L/\Delta x=48$); the full motion is shown in Video S2. (b) Trailing-edge transverse displacement on four grids; dashed and dotted lines: amplitudes of \cite{Huang2007} and of \cite{GozaColonius2017}.}
+\label{fig:flag}
+\end{figure}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Free flag ($Re=200$, mass ratio 1.5, $EI=0.0015$, $Fr=0.5$): trailing-edge amplitude, Strouhal number and mean drag coefficient over the last $10L/U$ of a $30L/U$ run. Domain: size and distance of the leading edge from the inlet, in units of $L$. The values of Wang et al.\ and Lee et al.\ are those tabulated in \cite{GozaColonius2017}.}\label{tab:flag}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+Domain & $L/\Delta x$ & $\Delta t$ & $A/L$ & $St$ & $\bar C_D$ \\
+\midrule
+\csname @@input\endcsname tab_flag.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Accuracy envelope and limitations}\label{sec:limits}
+The tests above cover the plate behind the cylinder at density ratios of 1 (steady) and 5--10 (oscillating), $Re=20$--200 and at least about six cells across the plate thickness, and the free flag at $Re=200$ and mass ratio 1.5. Within this range the solver gets the frequencies right to within a few percent, for both geometries, together with the oscillation mode and the response regime: self-sustained oscillation, lock-in under pulsatile forcing, or a steady deflection, which for FSI1 is itself reproduced closely. The trends with Reynolds number, plate density and forcing amplitude follow those of the reference studies. The flag amplitude lies within a few percent of the published values, provided the domain is large enough.
+
+The weak point is the oscillation amplitude of the plate behind the cylinder. For FSI2 it is \fsiUyAmpErrRound\,\% low at the default settings and about \fsiUyAmpErrExRound\,\% low when converged in time, and the error grows as the plate becomes lighter. Amplitudes and forces from the program should therefore not be used quantitatively without the time-step study that the package automates.
+
+Light oscillating plates are outside the validated range. For Turek--Hron FSI3 ($\rho_s/\rho_f=1$, $n_y=128$) the frequency is still within \fsiThreeFreqErrAbs\,\% and the tip amplitude within \fsiThreeUyErrAbs\,\% of the reference, but the mean drag is \fsiThreeDragErrAbs\,\% and the raw lift amplitude \fsiThreeLiftErrAbs\,\% too high. The cause is the explicit coupling. For a thin plate the fluid that must be accelerated with it, the added mass, scales with $\rho_f L^2$ per unit depth, whereas the plate's own mass scales with $\rho_s hL$. At $\rho_s/\rho_f=1$ the added mass is therefore many times the plate mass, and an explicit scheme, which uses the fluid force from the previous step, cannot follow it accurately \cite{Causin2005,Forster2007}. The other limits are: with fewer than about six cells across the plate thickness the outline is not resolved and runs can diverge, and the model is two-dimensional and laminar. All of these follow from the explicit, diffuse-interface coupling and the stair-step cylinder, and the natural next step is a strongly coupled IB formulation \cite{GozaColonius2017}.

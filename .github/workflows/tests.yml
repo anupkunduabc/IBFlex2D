@@ -1,0 +1,27 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install -e ".[test]"
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Fluid-solver order of accuracy (Taylor-Green)
+        run: python validation/verify_taylor_green.py
+      - name: Quick test run against the reference output
+        run: |
+          python -m ibflex2d run ST-2D2 --ny 64 --out out_quick
+          python test_run/compare.py out_quick/summary.json test_run/quick/summary.json

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+results/
+*.mp4
+.pytest_cache/
+validation/runs/*/fields.npz

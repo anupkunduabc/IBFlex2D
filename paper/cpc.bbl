@@ -1,0 +1,210 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{Soti2015}
+A.~K. Soti, R.~Bhardwaj, J.~Sheridan, Flow-induced deformation of a flexible
+  thin structure as manifestation of heat transfer enhancement, International
+  Journal of Heat and Mass Transfer 84 (2015) 1070--1081.
+
+\bibitem{TurekHron2006}
+S.~Turek, J.~Hron, Proposal for numerical benchmarking of fluid--structure
+  interaction between an elastic object and laminar incompressible flow, in:
+  H.-J. Bungartz, M.~Sch{\"a}fer (Eds.), Fluid--Structure Interaction, Vol.~53
+  of Lecture Notes in Computational Science and Engineering, Springer, Berlin,
+  Heidelberg, 2006, pp. 371--385.
+
+\bibitem{HronTurek2006}
+J.~Hron, S.~Turek, A monolithic {FEM}/multigrid solver for an {ALE} formulation
+  of fluid--structure interaction with applications in biomechanics, in: H.-J.
+  Bungartz, M.~Sch{\"a}fer (Eds.), Fluid--Structure Interaction, Vol.~53 of
+  Lecture Notes in Computational Science and Engineering, Springer, Berlin,
+  Heidelberg, 2006, pp. 146--170.
+
+\bibitem{Turek2011}
+S.~Turek, J.~Hron, M.~Razzaq, H.~Wobker, M.~Sch{\"a}fer, Numerical benchmarking
+  of fluid--structure interaction: a comparison of different discretization and
+  solution approaches, in: H.-J. Bungartz, M.~Mehl, M.~Sch{\"a}fer (Eds.),
+  Fluid Structure Interaction {II}, Vol.~73 of Lecture Notes in Computational
+  Science and Engineering, Springer, Berlin, Heidelberg, 2011, pp. 413--424.
+\newblock \href {https://doi.org/10.1007/978-3-642-14206-2_15}
+  {\path{doi:10.1007/978-3-642-14206-2_15}}.
+
+\bibitem{Peskin2002}
+C.~S. Peskin, The immersed boundary method, Acta Numerica 11 (2002) 479--517.
+\newblock \href {https://doi.org/10.1017/S0962492902000077}
+  {\path{doi:10.1017/S0962492902000077}}.
+
+\bibitem{MittalIaccarino2005}
+R.~Mittal, G.~Iaccarino, Immersed boundary methods, Annual Review of Fluid
+  Mechanics 37 (2005) 239--261.
+\newblock \href {https://doi.org/10.1146/annurev.fluid.37.061903.175743}
+  {\path{doi:10.1146/annurev.fluid.37.061903.175743}}.
+
+\bibitem{GriffithPatankar2020}
+B.~E. Griffith, N.~A. Patankar, Immersed methods for fluid--structure
+  interaction, Annual Review of Fluid Mechanics 52 (2020) 421--448.
+\newblock \href {https://doi.org/10.1146/annurev-fluid-010719-060228}
+  {\path{doi:10.1146/annurev-fluid-010719-060228}}.
+
+\bibitem{BhardwajMittal2012}
+R.~Bhardwaj, R.~Mittal, Benchmarking a coupled immersed-boundary-finite-element
+  solver for large-scale flow-induced deformation, AIAA Journal 50~(7) (2012)
+  1638--1642.
+\newblock \href {https://doi.org/10.2514/1.J051621}
+  {\path{doi:10.2514/1.J051621}}.
+
+\bibitem{LeeYou2013}
+J.~Lee, D.~You, Study of vortex-shedding-induced vibration of a flexible
+  splitter plate behind a cylinder, Physics of Fluids 25 (2013) 110811.
+\newblock \href {https://doi.org/10.1063/1.4819346}
+  {\path{doi:10.1063/1.4819346}}.
+
+\bibitem{FurquanMittal2015}
+M.~Furquan, S.~Mittal, Flow past two square cylinders with flexible splitter
+  plates, Computational Mechanics 55 (2015) 1155--1166.
+
+\bibitem{Tian2014}
+F.-B. Tian, H.~Dai, H.~Luo, J.~F. Doyle, B.~Rousseau, Fluid--structure
+  interaction involving large deformations: 3{D} simulations and applications
+  to biological systems, Journal of Computational Physics 258 (2014) 451--469.
+\newblock \href {https://doi.org/10.1016/j.jcp.2013.10.047}
+  {\path{doi:10.1016/j.jcp.2013.10.047}}.
+
+\bibitem{Kundu2017}
+A.~Kundu, A.~K. Soti, R.~Bhardwaj, M.~C. Thompson, The response of an elastic
+  splitter plate attached to a cylinder to laminar pulsatile flow, Journal of
+  Fluids and Structures 68 (2017) 423--443.
+\newblock \href {https://doi.org/10.1016/j.jfluidstructs.2016.11.011}
+  {\path{doi:10.1016/j.jfluidstructs.2016.11.011}}.
+
+\bibitem{Bhalla2013}
+A.~P.~S. Bhalla, R.~Bale, B.~E. Griffith, N.~A. Patankar, A unified
+  mathematical framework and an adaptive numerical method for fluid--structure
+  interaction with rigid, deforming, and elastic bodies, Journal of
+  Computational Physics 250 (2013) 446--476.
+\newblock \href {https://doi.org/10.1016/j.jcp.2013.04.033}
+  {\path{doi:10.1016/j.jcp.2013.04.033}}.
+
+\bibitem{Chourdakis2022}
+G.~Chourdakis, K.~Davis, B.~Rodenberg, M.~Schulte, F.~Simonis, B.~Uekermann,
+  et~al., {preCICE} v2: A sustainable and user-friendly coupling library, Open
+  Research Europe 2 (2022) 51.
+\newblock \href {https://doi.org/10.12688/openreseurope.14445.2}
+  {\path{doi:10.12688/openreseurope.14445.2}}.
+
+\bibitem{Battista2017}
+N.~A. Battista, W.~C. Strickland, L.~A. Miller, {IB2d}: a {P}ython and {MATLAB}
+  implementation of the immersed boundary method, Bioinspiration \& Biomimetics
+  12~(3) (2017) 036003.
+\newblock \href {https://doi.org/10.1088/1748-3190/aa5e08}
+  {\path{doi:10.1088/1748-3190/aa5e08}}.
+
+\bibitem{HarlowWelch1965}
+F.~H. Harlow, J.~E. Welch, Numerical calculation of time-dependent viscous
+  incompressible flow of fluid with free surface, Physics of Fluids 8~(12)
+  (1965) 2182--2189.
+
+\bibitem{Fadlun2000}
+E.~A. Fadlun, R.~Verzicco, P.~Orlandi, J.~Mohd-Yusof, Combined
+  immersed-boundary finite-difference methods for three-dimensional complex
+  flow simulations, Journal of Computational Physics 161~(1) (2000) 35--60.
+
+\bibitem{Chorin1968}
+A.~J. Chorin, Numerical solution of the {N}avier--{S}tokes equations,
+  Mathematics of Computation 22 (1968) 745--762.
+
+\bibitem{KimMoin1985}
+J.~Kim, P.~Moin, Application of a fractional-step method to incompressible
+  {Navier--Stokes} equations, Journal of Computational Physics 59~(2) (1985)
+  308--323.
+
+\bibitem{SchumannSweet1988}
+U.~Schumann, R.~A. Sweet, Fast {Fourier} transforms for direct solution of
+  {Poisson's} equation with staggered boundary conditions, Journal of
+  Computational Physics 75~(1) (1988) 123--137.
+
+\bibitem{Roma1999}
+A.~M. Roma, C.~S. Peskin, M.~J. Berger, An adaptive version of the immersed
+  boundary method, Journal of Computational Physics 153~(2) (1999) 509--534.
+
+\bibitem{Goldstein1993}
+D.~Goldstein, R.~Handler, L.~Sirovich, Modeling a no-slip flow boundary with an
+  external force field, Journal of Computational Physics 105~(2) (1993)
+  354--366.
+
+\bibitem{Huang2007}
+W.-X. Huang, S.~J. Shin, H.~J. Sung, Simulation of flexible filaments in a
+  uniform flow by the immersed boundary method, Journal of Computational
+  Physics 226~(2) (2007) 2206--2228.
+
+\bibitem{Uhlmann2005}
+M.~Uhlmann, An immersed boundary method with direct forcing for the simulation
+  of particulate flows, Journal of Computational Physics 209~(2) (2005)
+  448--476.
+
+\bibitem{KempeFrohlich2012}
+T.~Kempe, J.~Fr{\"o}hlich, An improved immersed boundary method with direct
+  forcing for the simulation of particle laden flows, Journal of Computational
+  Physics 231~(9) (2012) 3663--3684.
+
+\bibitem{Breugem2012}
+W.-P. Breugem, A second-order accurate immersed boundary method for fully
+  resolved simulations of particle-laden flows, Journal of Computational
+  Physics 231~(13) (2012) 4469--4498.
+
+\bibitem{Harris2020}
+C.~R. Harris, K.~J. Millman, S.~J. van~der Walt, et~al., Array programming with
+  {NumPy}, Nature 585 (2020) 357--362.
+\newblock \href {https://doi.org/10.1038/s41586-020-2649-2}
+  {\path{doi:10.1038/s41586-020-2649-2}}.
+
+\bibitem{Virtanen2020}
+P.~Virtanen, R.~Gommers, T.~E. Oliphant, et~al., {SciPy} 1.0: fundamental
+  algorithms for scientific computing in {Python}, Nature Methods 17 (2020)
+  261--272.
+\newblock \href {https://doi.org/10.1038/s41592-019-0686-2}
+  {\path{doi:10.1038/s41592-019-0686-2}}.
+
+\bibitem{Hunter2007}
+J.~D. Hunter, Matplotlib: a {2D} graphics environment, Computing in Science \&
+  Engineering 9~(3) (2007) 90--95.
+\newblock \href {https://doi.org/10.1109/MCSE.2007.55}
+  {\path{doi:10.1109/MCSE.2007.55}}.
+
+\bibitem{OpenFOAM12}
+{The OpenFOAM Foundation}, {OpenFOAM} v12, \url{https://openfoam.org} (2024).
+
+\bibitem{SchaferTurek1996}
+M.~Sch{\"a}fer, S.~Turek, Benchmark computations of laminar flow around a
+  cylinder, in: Flow Simulation with High-Performance Computers II, Vol.~52 of
+  Notes on Numerical Fluid Mechanics, Vieweg, 1996, pp. 547--566.
+
+\bibitem{Brown2001}
+D.~L. Brown, R.~Cortez, M.~L. Minion, Accurate projection methods for the
+  incompressible {Navier--Stokes} equations, Journal of Computational Physics
+  168~(2) (2001) 464--499.
+
+\bibitem{Causin2005}
+P.~Causin, J.-F. Gerbeau, F.~Nobile, Added-mass effect in the design of
+  partitioned algorithms for fluid--structure problems, Computer Methods in
+  Applied Mechanics and Engineering 194 (2005) 4506--4527.
+
+\bibitem{Forster2007}
+C.~F{\"o}rster, W.~A. Wall, E.~Ramm, Artificial added mass instabilities in
+  sequential staggered coupling of nonlinear structures and incompressible
+  viscous flows, Computer Methods in Applied Mechanics and Engineering 196~(7)
+  (2007) 1278--1293.
+\newblock \href {https://doi.org/10.1016/j.cma.2006.09.002}
+  {\path{doi:10.1016/j.cma.2006.09.002}}.
+
+\bibitem{GozaColonius2017}
+A.~Goza, T.~Colonius, A strongly-coupled immersed-boundary formulation for thin
+  elastic structures, Journal of Computational Physics 336 (2017) 401--411.
+\newblock \href {https://doi.org/10.1016/j.jcp.2017.02.027}
+  {\path{doi:10.1016/j.jcp.2017.02.027}}.
+
+\end{thebibliography}
