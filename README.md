@@ -39,7 +39,7 @@ ibflex2d list                                   # predefined cases
 ibflex2d run FSI2 --ny 128                      # Turek-Hron FSI2, about 7 min on one core
 ibflex2d run FSI1 --ny 128 --window 1           # Turek-Hron FSI1, steady deflection
 ibflex2d run FSI2 --set K=0.4 --set St_f=0.4    # pulsatile inflow
-ibflex2d run FLAG-H07                           # free flag in a uniform stream, about 4 min
+ibflex2d run FLAG-H07 --window 10               # free flag in a uniform stream, about 4 min (10 s window: the flapping period exceeds the default 3 s)
 ```
 
 ### Animations
@@ -50,7 +50,7 @@ Store fields during a run, then turn them into an MP4 (needs ffmpeg):
 ibflex2d run FSI2 --set T_end=13.5 --set field_dt=0.02 --set field_from=10.5 --out results/fsi2
 python examples/animate.py results/fsi2/fields.npz fsi2.mp4 --xlim 0 1.6
 
-ibflex2d run FLAG-H07 --set field_dt=0.05 --set field_from=22 --out results/flag
+ibflex2d run FLAG-H07 --window 10 --set field_dt=0.05 --set field_from=22 --out results/flag
 python examples/animate.py results/flag/fields.npz flag.mp4 --xlim 4.5 11 --ylim 2 6 --vmax 6
 ```
 
